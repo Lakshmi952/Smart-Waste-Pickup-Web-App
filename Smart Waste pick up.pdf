@@ -1,0 +1,103 @@
+import com.lowagie.text.*;
+import com.lowagie.text.pdf.PdfWriter;
+
+import java.io.FileOutputStream;
+
+public class SmartWastePickupPDF {
+    public static void main(String[] args) {
+        Document document = new Document();
+
+        try {
+            PdfWriter.getInstance(document, new FileOutputStream("Smart_Waste_Pickup_Project.pdf"));
+            document.open();
+
+            // Title
+            Font titleFont = new Font(Font.HELVETICA, 18, Font.BOLD);
+            Paragraph title = new Paragraph("Smart Waste Pick-Up Web App", titleFont);
+            title.setAlignment(Paragraph.ALIGN_CENTER);
+            document.add(title);
+            document.add(Chunk.NEWLINE);
+
+            // Add all sections
+            addSection(document, "🧠 Inspiration", 
+                "Improper waste management in urban areas leads to overflowing bins, unhygienic streets, and inefficient use of waste pickup resources. "
+              + "Our project addresses this issue through a smart, tech-driven web application that optimizes the pickup process.");
+
+            addSection(document, "💡 What It Does", 
+                "The Smart Waste Pick-Up Web App allows city officials and waste collection agencies to:\n"
+              + "- Monitor bin fill levels in real-time (via IoT integration).\n"
+              + "- Schedule pickups dynamically based on urgency.\n"
+              + "- Provide users (citizens) the ability to report waste overflows.\n"
+              + "- Visualize pickup routes and waste distribution on a map.");
+
+            addSection(document, "🛠️ Tech Stack", 
+                "- Frontend: React.js, HTML5, CSS3, Bootstrap\n"
+              + "- Backend: Node.js, Express.js, MongoDB\n"
+              + "- APIs: Google Maps API for route visualization\n"
+              + "- IoT Integration: Simulated bin sensors providing real-time data via MQTT");
+
+            addSection(document, "🏗️ How It Works", 
+                "1. Smart bins send data to the backend regarding fill levels.\n"
+              + "2. The backend processes this and determines which locations require immediate pickups.\n"
+              + "3. A dynamic route is generated using the Google Maps API.\n"
+              + "4. Admins can view all data in a responsive React frontend.\n"
+              + "5. Citizens can report issues and view pickup status.");
+
+            addSection(document, "🤯 Challenges Faced", 
+                "- Integrating IoT simulation data with real-time backend processing.\n"
+              + "- Ensuring route optimization with limited API calls.\n"
+              + "- Designing an intuitive UI that works well on mobile.");
+
+            addSection(document, "🎉 Accomplishments", 
+                "- Built a fully functional prototype in less than 48 hours.\n"
+              + "- Integrated real-time sensor simulation.\n"
+              + "- Developed a dynamic map-based dashboard.");
+
+            addSection(document, "🚀 Future Improvements", 
+                "- Connect real hardware sensors.\n"
+              + "- Implement machine learning for smarter route planning.\n"
+              + "- Add SMS/email notifications to citizens.\n"
+              + "- Create admin and user roles with different dashboards.");
+
+            addSection(document, "📁 Project Structure", 
+                "smart-waste-pickup/\n"
+              + "├── frontend/            # React app\n"
+              + "│   ├── public/\n"
+              + "│   └── src/\n"
+              + "│       ├── components/\n"
+              + "│       ├── pages/\n"
+              + "│       └── App.js\n"
+              + "├── backend/             # Node.js + Express\n"
+              + "│   ├── routes/\n"
+              + "│   ├── controllers/\n"
+              + "│   └── server.js\n"
+              + "├── .env\n"
+              + "├── README.md\n"
+              + "└── package.json");
+
+            addSection(document, "🤝 Team", 
+                "- Jane Doe (Frontend)\n"
+              + "- John Smith (Backend)\n"
+              + "- Alex Johnson (IoT & APIs)\n"
+              + "- Priya Kumar (UI/UX Design)");
+
+            addSection(document, "📄 License", 
+                "This project is licensed under the MIT License.");
+
+            document.close();
+            System.out.println("PDF created: Smart_Waste_Pickup_Project.pdf");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Helper method for section
+    private static void addSection(Document doc, String heading, String content) throws DocumentException {
+        Font sectionFont = new Font(Font.HELVETICA, 14, Font.BOLD);
+        Font bodyFont = new Font(Font.HELVETICA, 11);
+        doc.add(new Paragraph(heading, sectionFont));
+        doc.add(new Paragraph(content, bodyFont));
+        doc.add(Chunk.NEWLINE);
+    }
+}
